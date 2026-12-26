@@ -1,9 +1,8 @@
-[theme]
-primaryColor = "#1E88E5"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F0F2F6"
-textColor = "#262730"
-font = "sans serif"
+[theme.light]
+primaryColor = "#257de0"
 
-[server]
-maxUploadSize = 5
+[theme.dark]
+primaryColor = "#338ced"
+
+[client]
+toolbarMode = "minimal"

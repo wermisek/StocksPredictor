@@ -1,29 +1,43 @@
 # StocksPredictor
 
-A Streamlit app that pulls daily stock data, charts technical indicators and forecasts prices with an LSTM network.
+A Streamlit app that charts a stock's daily prices, forecasts them with an LSTM network and shows how good that forecast really is.
 
-**Stack:** Python, Streamlit, TensorFlow/Keras, pandas, scikit-learn, Plotly
+**Stack:** Python, Streamlit, Keras/TensorFlow, pandas, Plotly
+
+<img src="screenshot.png" width="720" alt="The app on sample data: price chart with moving averages, volume, RSI, and a forecast with its 80% range">
 
 ## What it does
 
-- Loads daily price and volume history for a ticker from [Polygon.io](https://polygon.io/)
-- Charts price, volume, moving averages and RSI
-- Trains a three-layer LSTM on 60-day windows (80/20 train/test split) and forecasts the days ahead
+- Loads daily prices for any US ticker from [Massive](https://massive.com/) (formerly Polygon.io), or generates sample prices if there is no API key
+- Charts price, 20 and 50-day averages, volume and RSI
+- Trains an LSTM on 60-day windows of daily returns and forecasts up to 90 trading days, with an 80% range
+- Compares the model with the simplest possible guess, "tomorrow's price is today's price", on the latest 20% of days, which are kept out of training
 
 ## Run it
 
-You need a free Polygon.io API key.
+Needs Python 3.12 or later.
 
-```bash
+```sh
 pip install -r requirements.txt
-echo "POLYGON_API_KEY=your_key" > .env
 streamlit run app.py
+```
+
+For real prices, copy `.env.example` to `.env` and put your API key there.
+
+Tests:
+
+```sh
+pip install pytest
+pytest
 ```
 
 ## Limitations
 
-- The model is trained from scratch for every prediction and is not saved.
-- The forecast is not pure model output: the app blends in the recent trend, volatility-based random noise and support/resistance limits. Treat it as a simulation, not investment advice.
+- Past prices say very little about future ones, so don't expect the model to beat the simple guess. That is why the app shows both.
+- The model trains from scratch for each ticker and is not saved.
+- Market holidays are not skipped in the forecast dates.
+
+Not investment advice.
 
 ## License
 
