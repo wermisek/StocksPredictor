@@ -1,49 +1,30 @@
 # StocksPredictor
 
-Przewidywanie cen akcji z użyciem machine learningu i analizy technicznej.
+A Streamlit app that pulls daily stock data, charts technical indicators and forecasts prices with an LSTM network.
 
-## Co to robi
+**Stack:** Python, Streamlit, TensorFlow/Keras, pandas, scikit-learn, Plotly
 
-Aplikacja pobiera dane giełdowe z Polygon.io, liczy wskaźniki techniczne (RSI, średnie kroczące)
-i próbuje przewidzieć przyszłe ceny używając modelu LSTM (sztuczna sieć neuronowa).
+## What it does
 
-Wyniki pokazuje na wykresach w przeglądarce.
+- Loads daily price and volume history for a ticker from [Polygon.io](https://polygon.io/)
+- Charts price, volume, moving averages and RSI
+- Trains a three-layer LSTM on 60-day windows (80/20 train/test split) and forecasts the days ahead
 
-## Uruchomienie
+## Run it
+
+You need a free Polygon.io API key.
 
 ```bash
-# 1. zainstaluj zależności
 pip install -r requirements.txt
-
-# 2. dodaj klucz API do Polygon.io
-echo "POLYGON_API_KEY=twoj_klucz" > .env
-
-# 3. uruchom
+echo "POLYGON_API_KEY=your_key" > .env
 streamlit run app.py
 ```
 
-Darmowy klucz API dostaniesz na [polygon.io](https://polygon.io/).
+## Limitations
 
-## Uwaga
+- The model is trained from scratch for every prediction and is not saved.
+- The forecast is not pure model output: the app blends in the recent trend, volatility-based random noise and support/resistance limits. Treat it as a simulation, not investment advice.
 
-Model trenuje się od nowa przy każdej predykcji — to trwa kilka-kilkanaście sekund.
-Nie zapisuje wytrenowanego modelu między uruchomieniami.
+## License
 
-To nie jest porada inwestycyjna. Przewidywania są symulacją, nie faktem.
-
-## Z czego korzysta
-
-| Biblioteka | Do czego |
-|---|---|
-| streamlit | UI w przeglądarce |
-| yfinance | dane giełdowe z Yahoo Finance |
-| polygon-api-client | alternatywne źródło danych |
-| tensorflow / keras | model LSTM |
-| plotly | wykresy |
-| pandas + numpy | obróbka danych |
-| scikit-learn | skalowanie danych |
-| python-dotenv | klucz API z pliku .env |
-
-## Licencja
-
-Brak — project publiczny, używasz na własne ryzyko.
+[MIT](LICENSE)
